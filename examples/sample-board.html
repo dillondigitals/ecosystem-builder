@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ecosystem board</title>
+<!--
+HOW TO FILL THIS IN
+Edit only the object assigned to D in the script below, between its DATA and END markers. Keep it valid JSON (double quotes, no trailing commas).
+  business   name of the business
+  manifesto  one line, in the owner's words
+  owner      { name, great: what only the owner decides }
+  steps      in order. Each step:
+     n        label, such as "1" or "5A"
+     name     what the owner calls it
+     what     one short line on what happens
+     ai       AI's one job
+     person   who owns it, and when they step in
+     to       where it hands off, and what gets passed
+     status   "runs" | "waits" | "missing"
+     path     only on the two paths after the offer: "ready" or "not yet"
+  roads      { name, what, person, status }
+  first      up to three things to hand off first
+-->
+<style>
+:root{--bg:#030710;--card:#0e1830;--line:#26365c;--gold:#f0b429;--teal:#99d0cb;--ink:#f5f5f7;--dim:#a9b4c8;--red:#ff8a7a;--green:#7fd8a4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 10% -5%,#0e3a3a 0,transparent 65%),var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:40px 20px 64px}
+main{max-width:980px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;overflow-wrap:anywhere}
+.sub{color:var(--teal);margin:0 0 28px}
+.top{display:grid;grid-template-columns:3fr 2fr;gap:16px}
+.box,.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.lab{color:var(--teal);font-size:14px;font-weight:600;margin:0 0 6px}
+.mani{font-size:21px;line-height:1.35;margin:0}
+.key{display:flex;flex-wrap:wrap;gap:10px 18px;margin:26px 0 6px;color:var(--dim);font-size:14px}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;white-space:nowrap}
+.tag:before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.runs{color:var(--green)}.waits{color:var(--gold)}.missing{color:var(--red)}
+.road{width:2px;height:26px;background:var(--gold);margin:0 auto;opacity:.7}
+.step.waits-b{border-color:var(--gold)}.step.missing-b{border-style:dashed;border-color:var(--red)}
+.hd{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.step h2{font-size:23px;line-height:1.2;margin:0;overflow-wrap:anywhere}
+.what{margin:6px 0 14px;color:var(--dim)}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 20px;margin:0;border-top:1px solid var(--line);padding-top:14px}
+dt{color:var(--teal);font-size:14px;font-weight:600}dd{margin:2px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two dl{grid-template-columns:1fr}
+.roads{background:linear-gradient(100deg,#0f4746,#0b2328);border-color:#1d6462}
+ol{margin:0;padding-left:22px}li{margin:6px 0}
+footer{color:var(--dim);font-size:14px;margin-top:32px}
+@media(max-width:720px){.top,.two,dl{grid-template-columns:1fr}.hd{flex-direction:column;gap:4px}}
+@media print{body{background:#fff;color:#111}.box,.step,.roads{background:#fff;border-color:#999;break-inside:avoid}.sub,.lab,dt,.what,.key,footer{color:#333}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const D = /*DATA*/{
+  "business": "Harbor Home Cleaning (sample)",
+  "manifesto": "You come home and breathe out.",
+  "owner": { "name": "Tasha", "great": "Hiring, prices, and any unhappy client" },
+  "steps": [
+    { "n": "1", "name": "Neighborhood ads", "what": "Local ads send people to the quote page.", "ai": "Tracks the cost of each quote request and flags tired ads", "person": "Luis approves the budget and new ads", "to": "The walkthrough, with name and home size", "status": "runs" },
+    { "n": "2", "name": "Reviews and Instagram", "what": "People look here before they call.", "ai": "Drafts posts from this week's before and after photos", "person": "Tasha approves every post", "to": "The walkthrough", "status": "waits" },
+    { "n": "3", "name": "The walkthrough", "what": "A 15-minute visit to see the home.", "ai": "Confirms the visit and reminds them the day before", "person": "Tasha runs every visit today. Luis takes it next", "to": "The quote, with visit notes, same day", "status": "waits" },
+    { "n": "4", "name": "The quote", "what": "Every walkthrough gets a quote.", "ai": "Writes the quote from the notes and follows up twice", "person": "Tasha approves every quote today. Luis takes the normal ones next", "to": "One of two paths", "status": "waits" },
+    { "n": "5A", "path": "ready", "name": "Weekly plan", "what": "They say yes to regular cleaning.", "ai": "Sends the agreement, payment link and welcome note", "person": "Luis calls to say thank you", "to": "First clean", "status": "runs" },
+    { "n": "5B", "path": "not yet", "name": "Seasonal list", "what": "Not now, but they like the work.", "ai": "Checks in each season and flags who's ready", "person": "Priya answers replies", "to": "Back to the quote", "status": "missing" },
+    { "n": "6", "name": "First clean", "what": "From yes to the first great clean.", "ai": "Collects entry notes and pet names, and sends the crew plan", "person": "Tasha checks in today. Priya takes it next", "to": "A review request, then a referral", "status": "waits" }
+  ],
+  "roads": { "name": "The roads", "what": "One shared list that shows where every client is and who has them next.", "person": "Priya checks it every morning. Only great matters reach Tasha.", "status": "missing" },
+  "first": ["Quotes and follow-ups: AI drafts them, and Luis approves the normal ones", "The shared client list, so notes stop living in Tasha's phone", "The seasonal list, for everyone who said not yet"]
+}/*END*/;
+const e=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const W={runs:"Runs without you",waits:"Waits on you",missing:"Not built yet"};
+const st=s=>W[s]?s:"waits", tag=s=>`<span class="tag ${st(s)}">${W[st(s)]}</span>`;
+const card=s=>`<section class="step ${st(s.status)}-b"><div class="hd"><div><p class="lab">Step ${e(s.n)}${s.path?" · "+e(s.path==="ready"?"Ready now":"Not ready yet"):""}</p><h2>${e(s.name)}</h2></div>${tag(s.status)}</div><p class="what">${e(s.what)}</p><dl><div><dt>AI runs it</dt><dd>${e(s.ai)}</dd></div><div><dt>People rule it</dt><dd>${e(s.person)}</dd></div><div><dt>Hands off to</dt><dd>${e(s.to)}</dd></div></dl></section>`;
+const road='<div class="road" aria-hidden="true"></div>', out=[], S=D.steps||[];
+for(let i=0;i<S.length;i++){ if(S[i].path){const g=[];while(i<S.length&&S[i].path)g.push(S[i++]);i--;out.push(`<div class="two">${g.map(card).join("")}</div>`)} else out.push(card(S[i])); }
+const n=S.concat(D.roads||[]).filter(s=>st(s.status)==="waits").length, r=D.roads;
+document.title=(D.business||"Ecosystem")+" board";
+document.getElementById("app").innerHTML=`<h1>${e(D.business)}</h1><p class="sub">AI runs it. People rule it. ${n===0?"Nothing waits on the owner.":n+(n===1?" part waits":" parts wait")+" on the owner today."}</p>
+<div class="top"><div class="box"><p class="lab">Manifesto</p><p class="mani">${e(D.manifesto)}</p></div><div class="box"><p class="lab">Great matters only</p><p style="margin:0"><b>${e(D.owner&&D.owner.name)}</b><br>${e(D.owner&&D.owner.great)}</p></div></div>
+<div class="key">${tag("runs")}${tag("waits")}${tag("missing")}</div>${road}${out.join(road)}
+${r?road+`<section class="step roads"><div class="hd"><div><p class="lab">Under every step</p><h2>${e(r.name)}</h2></div>${tag(r.status)}</div><p style="margin:8px 0 4px">${e(r.what)}</p><p style="margin:0">${e(r.person)}</p></section>`:""}
+${(D.first||[]).length?`<div class="box" style="margin-top:28px"><p class="lab">Hand these off first</p><ol>${D.first.map(x=>`<li>${e(x)}</li>`).join("")}</ol></div>`:""}
+<footer>Made with The Ecosystem Builder, a free Claude skill by Dillon Moses · dillonmoses.com</footer>`;
+</script>
+</body>
+</html>
